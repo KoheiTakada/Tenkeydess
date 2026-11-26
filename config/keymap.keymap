@@ -50,7 +50,7 @@
         bt_sel0: bt_sel0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to 1>;
+            bindings = <&bt BT_SEL 0 &to 0>;
             label = "BT_SEL0";
         };
 
@@ -253,10 +253,10 @@
 
         MacLayer {
             bindings = <
-&lt 3 Q           &kp W     &kp E      &lt 3 R         &kp T     &kp ESCAPE                      &kp Y            &lt 3 U         &kp I        &kp O                                  &lt 3 P
-&lt 2 A           &kp S     &kp D      &lt 2 F         &kp G     &kp TAB                         &kp H            &lt 2 J         &kp K        &kp L                                  &lt 2 MINUS
-&mt LEFT_SHIFT Z  &kp X     &kp C      &kp V           &kp B     &kp_hash           &kp_minus    &kp N            &kp M           &kp COMMA    &kp DOT                                &mt RIGHT_SHIFT SLASH
-&kp LGUI          &kp LALT  &kp LCTRL  &kp LANGUAGE_2  &kp BSPC  &lt 6 EXCLAMATION  &lt 5 SPACE  &mt SPACE ENTER  &kp LANGUAGE_1  &kp LS(TAB)  &mt LS(LG(NUMBER_5)) LS(LG(NUMBER_4))  &kp SEMICOLON
+&lt 3 Q           &kp W     &kp E      &lt 3 R         &kp T     &kp ESCAPE                      &kp Y            &lt 3 U         &kp I        &kp O                                    &lt 3 P
+&lt 2 A           &kp S     &kp D      &lt 2 F         &kp G     &kp TAB                         &kp H            &lt 2 J         &kp K        &kp L                                    &lt 2 MINUS
+&mt LEFT_SHIFT Z  &kp X     &kp C      &kp V           &kp B     &kp_hash           &kp_minus    &kp N            &kp M           &kp COMMA    &kp DOT                                  &mt RIGHT_SHIFT SLASH
+&kp LGUI          &kp LALT  &kp LCTRL  &kp LANGUAGE_2  &kp BSPC  &lt 6 EXCLAMATION  &lt 5 SPACE  &mt SPACE ENTER  &kp LANGUAGE_1  &kp LS(TAB)  &mt (LS(LG(NUMBER_5))) LS(LG(NUMBER_4))  &kp SEMICOLON
             >;
         };
 
