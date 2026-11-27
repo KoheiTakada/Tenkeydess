@@ -27,6 +27,9 @@
         wakeup-source;
 
         diode-direction = "col2row";
+        // チャタリング対策（ZMK既定は press/release とも5ms）
+        debounce-press-ms = <5>;
+        debounce-release-ms = <10>;
         row-gpios
             = <&akdk_d 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
 			,<&akdk_d 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>
