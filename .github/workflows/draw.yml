@@ -1,0 +1,19 @@
+name: Draw keymap
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/keymap.keymap"
+      - "config/info.json"
+      - "keymap_drawer.config.yaml"
+      - ".github/workflows/draw.yml"
+
+jobs:
+  draw:
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@v0.23.0
+    permissions:
+      contents: write
+    with:
+      keymap_patterns: "config/keymap.keymap"
+      draw_args: "keymap:'-j config/info.json'"
+      commit_message: "キーマップ図を更新"

@@ -1,9 +1,7 @@
-
+# ZMK Studio は central（右手）だけで有効にする
 include:
   - board: akdk_bt1
     shield: tenkeydess_left
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
   - board: akdk_bt1
     shield: tenkeydess_right
     snippet: studio-rpc-usb-uart
