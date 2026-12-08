@@ -98,7 +98,7 @@
         17 // H: 戻る（MB4）
         18 // J: 進む（MB5）
         19 // K: 中クリック
-        28 // 右手内側（下から2段目）: Mission Control
+        28 // 右手内側（下から2段目）: Mission Control（Windows はタスクビュー、Android は履歴）
         29 // N: 「1」+Enter
     >;
     require-prior-idle-ms = <200>;

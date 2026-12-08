@@ -68,8 +68,8 @@ Bluetooth の接続先を選ぶと、OS モードも切り替わります。
 |操作（Mac での割り当て）|Windows|Android|iOS|
 |---|---|---|---|
 |左下 Cmd / Opt / Ctrl の位置|Ctrl / Alt / Win|Ctrl / Alt / Meta|Mac と同じ|
-|スクショ タップ（Shift+Cmd+4）|範囲選択 Win+Shift+S|Meta+Ctrl+S|Shift+Cmd+4|
-|スクショ 長押し（Shift+Cmd+5）|録画 Win+Shift+R|Meta+Ctrl+S|全画面 Shift+Cmd+3|
+|スクショ タップ（Shift+Cmd+4）|範囲選択 Win+Shift+S|Meta+Ctrl+S|範囲選択 Shift+Cmd+4|
+|スクショ 長押し（Shift+Cmd+5）|録画 Win+Shift+R（Windows 11 の Snipping Tool）|Meta+Ctrl+S|全画面 Shift+Cmd+3|
 |マウスレイヤーの Mission Control（Ctrl+↑）|タスクビュー Win+Tab|履歴 Meta+Tab|Mac と同じ（相当機能なし）|
 |仮想デスクトップ（Ctrl+←→）|Win+Ctrl+←→|なし|なし|
 
