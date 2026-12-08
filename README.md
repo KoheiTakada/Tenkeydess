@@ -44,16 +44,36 @@
 
 |レイヤー|内容|
 |---|---|
-|MacLayer|基本レイヤー（Mac）|
-|WindowsLayer|Windows 用に左下の修飾キーとスクリーンショットを差し替え|
+|MacLayer|基本レイヤー（Mac）。配列・修飾キー・ショートカットの基準|
+|WindowsLayer / AndroidLayer / iOSLayer|OS モード。Mac と同じ指の動きで同じ操作になるよう、修飾キーとショートカット用のキーだけを差し替える|
 |NumberLayer|数字・記号（A / F / J / − の長押し）|
 |BracketsAndArrows|括弧・矢印（Q / R / U / P の長押し）|
 |MouseMoveLayer|トラックボールを動かすと自動で有効になり、クリックなどが使える|
 |ScrollLayer|右手親指の Space 長押しでトラックボールがスクロールになる|
 |BluetoothLayer|接続先の切替（右手親指 Space + 右手内側キー、または左手内側親指の長押し）|
 |VirtualDesktopMac / Win|仮想デスクトップ切替（右手親指 Space + K を押しながら H / L）|
+|WindowsMouse / AndroidMouse|OS モードとマウスレイヤーが両方有効なときに自動で重なり、OS 別のキーに差し替える|
 
-Bluetooth の接続先 0〜4 を選ぶと、0 と 2 は Windows、1・3・4 は Mac のレイヤーに切り替わります。
+#### OS モード
+
+Bluetooth の接続先を選ぶと、OS モードも切り替わります。
+
+|接続先|OS モード|
+|---|---|
+|0・1|Mac|
+|2|Android|
+|3|Windows|
+|4|iOS|
+
+|操作（Mac での割り当て）|Windows|Android|iOS|
+|---|---|---|---|
+|左下 Cmd / Opt / Ctrl の位置|Ctrl / Alt / Win|Ctrl / Alt / Meta|Mac と同じ|
+|スクショ タップ（Shift+Cmd+4）|範囲選択 Win+Shift+S|Meta+Ctrl+S|Shift+Cmd+4|
+|スクショ 長押し（Shift+Cmd+5）|録画 Win+Shift+R|Meta+Ctrl+S|全画面 Shift+Cmd+3|
+|マウスレイヤーの Mission Control（Ctrl+↑）|タスクビュー Win+Tab|履歴 Meta+Tab|Mac と同じ（相当機能なし）|
+|仮想デスクトップ（Ctrl+←→）|Win+Ctrl+←→|なし|なし|
+
+再起動すると Mac モードで立ち上がるので、接続先を選び直すと OS モードが戻ります。
 
 ### 書き込み
 
