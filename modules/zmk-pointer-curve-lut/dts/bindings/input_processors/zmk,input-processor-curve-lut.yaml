@@ -1,0 +1,63 @@
+description: |
+  Continuous monotonic lookup-table (LUT) pointer acceleration input processor
+  for ZMK v0.3.0+. Computes 2D vector speed over a sliding time window (with
+  4 ms burst coalescing so BLE/split bursts do not inflate speed), interpolates
+  multipliers (in 1/1000ths) from `curve-lut`, and carries fractional remainders.
+
+compatible: "zmk,input-processor-curve-lut"
+
+include: base.yaml
+
+properties:
+  "#input-processor-cells":
+    type: int
+    const: 0
+
+  input-type:
+    type: int
+    default: 2
+    description: Input event type to process (default INPUT_EV_REL = 2).
+
+  x-code:
+    type: int
+    default: 0
+    description: Relative X axis event code (default INPUT_REL_X = 0).
+
+  y-code:
+    type: int
+    default: 1
+    description: Relative Y axis event code (default INPUT_REL_Y = 1).
+
+  speed-step:
+    type: int
+    required: true
+    description: |
+      Uniform input speed bin width in counts/s between adjacent entries in
+      `curve-lut` (e.g. 128 counts/s for 64 points spanning 0..8064 counts/s).
+
+  curve-lut:
+    type: array
+    required: true
+    description: |
+      Piecewise-linear lookup table of pointer multipliers expressed in
+      thousandths (1000 = 1.000x). Length must be between 2 and 64.
+
+  velocity-window-ms:
+    type: int
+    default: 40
+    description: |
+      Sliding time window in milliseconds (10..120, default 40) over which
+      total 2D sensor counts are divided by elapsed span to compute speed.
+
+  idle-timeout-ms:
+    type: int
+    default: 150
+    description: |
+      Inactivity period in milliseconds after which the velocity window resets
+      (fractional remainders are preserved so slow creeping at <1.0x never stalls).
+
+  track-remainders:
+    type: boolean
+    description: |
+      Accumulate fractional 1/1000th movement remainders across reports so slow
+      precision movements are not lost to integer truncation.

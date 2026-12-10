@@ -1,6 +1,7 @@
 #include "tenkeydess.dtsi"
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/input_transform.h>
+#include "tenkeydess_curve_lut.dtsi"
 
 &default_transform {
     col-offset = <6>;
@@ -31,7 +32,10 @@
     trackball_listener: trackball_listener {
         compatible = "zmk,input-listener";
         device = <&trackball>;
+        // 先頭の &zip_tenkeydess_curve が唯一の加速（Pointer-Curve-Tuner で決めたカーブ、CPI 1000 前提で res-cpi は未指定）
+        // スクロール（レイヤー 7）は下の scroller の input-processors に置き換わるので加速はかからない
         input-processors = <
+            &zip_tenkeydess_curve
             &zip_xy_transform (INPUT_TRANSFORM_XY_SWAP | INPUT_TRANSFORM_Y_INVERT)
             &zip_temp_layer 6 30000
         >;

@@ -1,3 +1,7 @@
 build:
+  # 同梱の Pointer-Curve-Tuner 加速カーブ用インプットプロセッサ（modules/zmk-pointer-curve-lut）
+  cmake: modules/zmk-pointer-curve-lut
+  kconfig: modules/zmk-pointer-curve-lut/Kconfig
   settings:
     board_root: .
+    dts_root: modules/zmk-pointer-curve-lut

@@ -1,0 +1,8 @@
+config ZMK_INPUT_PROCESSOR_CURVE_LUT
+    bool "ZMK LUT-based pointer curve input processor"
+    default y
+    depends on DT_HAS_ZMK_INPUT_PROCESSOR_CURVE_LUT_ENABLED
+    help
+      Enable continuous lookup-table pointer acceleration curve input processor
+      with 2D vector speed calculation, multi-report smoothing, and fixed-point
+      fractional remainder carry.
